@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p id="month"></p>
+  <p id="abc"></p>
+  <script>
+
+    var usrInput = Number(prompt("enter the month of the year to display the calender \n 1 - JAN, 2 - FEB ..."));
+    console.log(usrInput);
+    
+    if (usrInput > 12) {
+      alert("Invalid Month");
+    }
+    else {
+      var d = "<table border='1'><tr><th>SUN</th><th>MON</h><th>TUE</h><th>WED</h><th>THU</h><th>FRI</h><th>SAT</h></tr>";
+      var t = "</table>";
+      var c = new Date(2025,usrInput-1);
+      console.log(c);
+      
+      const fullMonthName = c.toLocaleString('default', { month: 'long' });
+
+      console.log(fullMonthName);
+      
+      document.getElementById("month").innerHTML = fullMonthName;
+      var day = c.getDay();
+  
+      console.log(day);
+      
+      for (let index = 0; index < day; index++) {
+        d += "<td></td>";
+      }
+  
+      while (c.getMonth() == usrInput-1) {
+        d += "<td>" + c.getDate()+"</td>";
+        console.log(c.getDate());
+        
+        if(c.getDay() % 7 == 6)
+        {
+          d += "<tr></tr>";
+        }
+        c.setDate(c.getDate() + 1);
+      }
+  
+      d += t;
+      document.getElementById("abc").innerHTML = d;
+
+    }
+
+  </script>
+</body>
+</html>
